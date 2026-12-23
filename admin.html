@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - Meiktila Explorer</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f4f6f8; color: #1f2937; }
+    .admin-layout { display: flex; min-height: 100vh; }
+    .sidebar { width: 240px; background: #0f3d3e; color: #fff; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+    .sidebar h2 { font-size: 18px; margin: 0 0 12px; }
+    .nav-btn { background: transparent; color: #e5e7eb; border: none; text-align: left; padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+    .nav-btn.active, .nav-btn:hover { background: #1e6b6d; color: #fff; }
+    .main { flex: 1; padding: 24px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 12px; flex-wrap: wrap; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .card { background: #fff; padding: 16px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    .card .label { font-size: 12px; color: #6b7280; }
+    .card .value { font-size: 24px; font-weight: 700; margin-top: 4px; }
+    .panel { background: #fff; padding: 18px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    .toolbar { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    input, select, textarea { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; width: 100%; box-sizing: border-box; }
+    .toolbar input { max-width: 280px; }
+    button { padding: 8px 14px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; }
+    .btn-primary { background: #0f766e; color: #fff; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-secondary { background: #e5e7eb; color: #111827; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid #e5e7eb; padding: 10px 8px; text-align: left; vertical-align: top; }
+    th { background: #f8fafc; font-weight: 600; }
+    .actions { display: flex; gap: 6px; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: #fff; width: 100%; max-width: 520px; border-radius: 10px; padding: 20px; max-height: 90vh; overflow-y: auto; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 13px; margin-bottom: 4px; font-weight: 600; }
+    .status { margin-top: 10px; font-size: 13px; color: #0f766e; }
+  </style>
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <h2>Admin CRUD</h2>
+      <button class="nav-btn active" data-tab="attractions">Attractions (နေရာများ)</button>
+      <button class="nav-btn" data-tab="hotels">Hotels (ဟိုတယ်များ)</button>
+      <button class="nav-btn" data-tab="restaurants">Restaurants (စားသောက်ဆိုင်များ)</button>
+      <button class="nav-btn" data-tab="users">Users (အသုံးပြုသူများ)</button>
+      <button class="nav-btn" data-tab="contact_messages">Contact Messages</button>
+      <button class="nav-btn" data-tab="reviews">Reviews</button>
+      <hr style="width:100%;border:0;border-top:1px solid rgba(255,255,255,.2);margin:12px 0;" />
+      <button class="nav-btn" id="logoutBtn">Logout</button>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <h1 id="pageTitle" style="margin:0;font-size:22px;">Attractions</h1>
+        <div id="adminUserLabel" style="font-size:13px;color:#4b5563;"></div>
+      </div>
+
+      <section class="cards" id="statsCards"></section>
+
+      <section class="panel">
+        <div class="toolbar">
+          <input type="text" id="searchInput" placeholder="ရှာဖွေရန်..." />
+          <button class="btn-primary" id="addBtn">+ အသစ်ထည့်ရန်</button>
+          <button class="btn-secondary" id="refreshBtn">Refresh</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead id="tableHead"></thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+        <div class="status" id="statusMsg"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="formModal">
+    <div class="modal">
+      <h3 id="modalTitle" style="margin-top:0;">Form</h3>
+      <form id="crudForm">
+        <div id="formFields"></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
+          <button type="button" class="btn-secondary" id="cancelModalBtn">Cancel</button>
+          <button type="submit" class="btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/supabase-config.js"></script>
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+/* Page-scoped adjustments for the three supplied layout references. */
+
+body.reference-tour .navbar,
+body.reference-explore .navbar {
+  min-height: 54px;
+}
+
+body.reference-tour .tour-wrap {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: calc(100vh - 54px);
+  align-items: start;
+}
+
+body.reference-tour .tour-steps {
+  max-height: calc(100vh - 54px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+body.reference-tour .tour-steps section {
+  min-height: calc(100vh - 54px);
+  padding: 76px 16px 36px;
+  justify-content: flex-start;
+}
+
+body.reference-tour .tour-steps img {
+  height: clamp(170px, 23vh, 260px);
+  max-height: none;
+  margin-bottom: 0.75rem;
+}
+
+body.reference-tour .tour-map-col {
+  position: sticky;
+  top: 54px;
+  height: calc(100vh - 54px);
+  min-height: 360px;
+}
+
+body.reference-tour #tour-map {
+  height: 100%;
+  min-height: 0;
+}
+
+body.reference-attractions .page-banner {
+  padding: 1.45rem 0;
+}
+
+body.reference-attractions .attractions-banner-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+body.reference-attractions .page-banner h1 {
+  margin: 0;
+}
+
+body.reference-attractions .page-banner p {
+  display: none;
+}
+
+body.reference-attractions .attractions-banner-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+body.reference-attractions .filter-panel {
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+body.reference-attractions .filter-panel .form-group {
+  margin-bottom: 0;
+}
+
+body.reference-attractions .card-media {
+  aspect-ratio: 16 / 10;
+}
+
+body.reference-attractions .card-body {
+  padding: 0.95rem;
+}
+
+body.reference-attractions .card-footer {
+  padding: 0 0.95rem 0.95rem;
+}
+
+body.reference-explore main.v2-layout {
+  grid-template-columns: 250px minmax(0, 1fr);
+  height: calc(100vh - 54px);
+  min-height: 480px;
+  overflow: hidden;
+}
+
+body.reference-explore .v2-side {
+  max-height: none;
+  padding: 0.55rem 0.45rem;
+  overflow-y: auto;
+}
+
+body.reference-explore #v2-map {
+  height: 100%;
+  min-height: 0;
+}
+
+body.reference-explore #site-footer {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  body.reference-tour .navbar,
+  body.reference-explore .navbar {
+    min-height: 54px;
+  }
+
+  body.reference-tour .tour-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.reference-tour .tour-map-col {
+    top: 54px;
+    order: -1;
+    height: 40vh;
+    min-height: 250px;
+    z-index: 5;
+  }
+
+  body.reference-tour .tour-steps {
+    max-height: none;
+    overflow: visible;
+  }
+
+  body.reference-tour .tour-steps section {
+    min-height: auto;
+    padding: 1.25rem 1rem;
+  }
+
+  body.reference-tour .tour-steps img {
+    height: clamp(180px, 42vw, 260px);
+  }
+
+  body.reference-attractions .attractions-banner-content {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  body.reference-attractions .attractions-banner-actions {
+    flex-wrap: wrap;
+  }
+
+  body.reference-explore main.v2-layout {
+    grid-template-columns: minmax(0, 1fr);
+    height: calc(100vh - 54px);
+    min-height: 0;
+    overflow: auto;
+  }
+
+  body.reference-explore .v2-side {
+    max-height: 42vh;
+    border-right: 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  body.reference-explore #v2-map {
+    height: 58vh;
+    min-height: 340px;
+  }
+}

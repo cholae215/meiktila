@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Explore Map — Meiktila City Explorer</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/v2.css">
+  <link rel="stylesheet" href="css/reference-pages.css">
+</head>
+<body class="reference-explore">
+  <header id="site-header"></header>
+  <main class="v2-layout">
+    <aside class="v2-side">
+      <label for="q"><b>Search places</b></label>
+      <input type="search" id="q" class="form-control" placeholder="Name, address or history">
+      <div class="v2-chips" id="chips"></div>
+      <button type="button" class="btn btn-teal btn-sm" id="near">Sort by nearest to me</button>
+      <p class="v2-note" id="count" aria-live="polite"></p>
+      <div id="list"></div><div id="detail" class="v2-detail"></div>
+    </aside>
+    <div id="v2-map" role="application" aria-label="Map of attractions"></div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="js/supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/explore.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Meiktila City Explorer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="auth-card auth-card-login">
+          <div id="auth-guest">
+            <h1 class="auth-title" id="auth-title">Sign in</h1>
+            <p class="section-subtitle" id="auth-intro">Sign in with your username and password.</p>
+            <div class="auth-tabs" role="tablist" aria-label="Account access">
+              <button type="button" id="tab-in" class="active" role="tab" aria-selected="true" aria-controls="auth-form">Sign in</button>
+              <button type="button" id="tab-up" role="tab" aria-selected="false" aria-controls="auth-form" tabindex="-1">Create account</button>
+            </div>
+            <form id="auth-form" role="tabpanel" tabindex="0" aria-labelledby="tab-in" novalidate>
+              <div class="form-group" id="login-username-group">
+                <label for="login-username">Username</label>
+                <input type="text" id="login-username" name="username" class="form-control" autocomplete="username" minlength="3" maxlength="20" required aria-describedby="login-username-error">
+                <div class="field-error" id="login-username-error" data-for="login-username" aria-live="polite"></div>
+              </div>
+              <div class="form-group" id="user-group" hidden>
+                <label for="auth-username">Username</label>
+                <input type="text" id="auth-username" name="new-username" class="form-control" autocomplete="username" minlength="3" maxlength="20" aria-describedby="auth-username-hint auth-username-error">
+                <div class="field-error" id="auth-username-error" data-for="auth-username" aria-live="polite"></div>
+              </div>
+              <div class="form-group" id="phone-group" hidden>
+                <label for="auth-phone">Phone number</label>
+                <input type="tel" id="auth-phone" name="tel" class="form-control" autocomplete="tel" inputmode="tel" placeholder="09123456789" aria-describedby="auth-phone-error">
+                <div class="field-error" id="auth-phone-error" data-for="auth-phone" aria-live="polite"></div>
+              </div>
+              <div class="form-group" id="auth-email-group" hidden>
+                <label for="auth-email">Email</label>
+                <input type="email" id="auth-email" name="email" class="form-control" autocomplete="email" placeholder="name@example.com" aria-describedby="auth-email-error">
+                <div class="field-error" id="auth-email-error" data-for="auth-email" aria-live="polite"></div>
+                <div class="field-hint" id="auth-username-hint">3-20 letters, numbers or underscores.</div>
+              </div>
+              <div class="form-group">
+                <label for="auth-password">Password</label>
+                <input type="password" id="auth-password" name="password" class="form-control" autocomplete="current-password" required aria-describedby="pw-hint pw-strength auth-password-error">
+                <div class="field-hint" id="pw-hint" hidden>At least 8 characters with an uppercase letter, a lowercase letter and a number.</div>
+                <div class="field-hint" id="pw-strength" hidden></div>
+                <div class="field-error" id="auth-password-error" data-for="auth-password" aria-live="polite"></div>
+              </div>
+              <label class="field-hint auth-show-password"><input type="checkbox" id="show-pw"> Show password</label>
+              <div class="field-error" id="auth-message" role="alert"></div>
+              <button type="submit" class="btn btn-gold" id="auth-submit">Sign in</button>
+              <p style="margin-top:.75rem"><a href="#" id="forgot-link">Forgot password?</a></p>
+            </form>
+            <form id="reset-request-form" novalidate hidden>
+              <p class="section-subtitle">Enter the email address on your account. We’ll send a password reset link.</p>
+              <div class="form-group">
+                <label for="reset-email">Email</label>
+                <input type="email" id="reset-email" name="email" class="form-control" autocomplete="email" placeholder="name@example.com" required aria-describedby="reset-email-error">
+                <div class="field-error" id="reset-email-error" data-for="reset-email" aria-live="polite"></div>
+              </div>
+              <div class="field-error" id="reset-request-message" role="status"></div>
+              <button type="submit" class="btn btn-gold">Send reset link</button>
+              <button type="button" class="btn btn-teal" id="reset-request-back">Back to sign in</button>
+            </form>
+            <form id="reset-form" novalidate hidden>
+              <div class="form-group">
+                <label for="new-password">New password</label>
+                <input type="password" id="new-password" name="new-password" class="form-control" autocomplete="new-password" required aria-describedby="new-password-error">
+                <div class="field-error" id="new-password-error" data-for="new-password" aria-live="polite"></div>
+              </div>
+              <button type="submit" class="btn btn-gold">Save new password</button>
+            </form>
+          </div>
+          <div id="auth-user" hidden>
+            <h2>Account</h2>
+            <p>Signed in as <strong id="user-email"></strong></p>
+            <p>Role: <strong id="user-role"></strong></p>
+            <section aria-labelledby="saved-favorites-title">
+              <h3 id="saved-favorites-title">Favourite places</h3>
+              <div id="saved-favorites" aria-live="polite">Loading saved places…</div>
+            </section>
+            <p><a href="admin.html" class="btn btn-teal" id="admin-link" hidden>Open Admin Dashboard</a></p>
+            <p><a href="explore.html" class="btn btn-teal">Open Explore Map</a></p>
+            <button type="button" class="btn btn-gold" id="signout">Sign out</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="js/supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

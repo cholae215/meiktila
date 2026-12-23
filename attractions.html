@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attractions Directory — Meiktila City Explorer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/reference-pages.css">
+</head>
+<body class="reference-attractions">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <div class="attractions-banner-content">
+          <div>
+            <h1>Attractions Directory</h1>
+            <p>Explore pagodas, lakeside places, heritage sites, and more around Meiktila.</p>
+          </div>
+          <div class="attractions-banner-actions">
+            <a class="btn btn-gold btn-sm" href="explore.html">🗺️ Explore Map</a>
+            <a class="btn btn-teal btn-sm" href="tour.html">📖 Story Tour</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <form class="filter-panel" id="attractions-filter-form" onsubmit="return false;">
+          <div class="form-group">
+            <label for="search-input">Search Landmarks</label>
+            <input type="search" id="search-input" class="form-control" placeholder="Search by name, history, or address...">
+          </div>
+          <div class="form-group">
+            <label for="category-select">Category</label>
+            <select id="category-select" class="form-control">
+              <option value="">All Categories</option>
+            </select>
+          </div>
+          <div>
+            <button type="button" id="reset-filters-btn" class="btn btn-outline">Reset</button>
+          </div>
+        </form>
+
+        <div class="section-header" style="margin-bottom: 1.25rem;">
+          <p class="section-subtitle" id="results-count">Loading attractions...</p>
+        </div>
+
+        <div class="grid grid-3" id="attractions-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/attractions.js"></script>
+</body>
+</html>
